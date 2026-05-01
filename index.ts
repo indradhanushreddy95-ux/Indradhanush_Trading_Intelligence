@@ -1,26 +1,32 @@
 import { anthropic } from '@ai-sdk/anthropic';
-import { generateText } from 'ai';
+import { generateText, stepCountIs } from 'ai';
 import { Composio } from '@composio/core';
 import { VercelProvider } from '@composio/vercel';
 import * as dotenv from 'dotenv';
 
 dotenv.config();
 
+/** Entity/user id Composio associates connections with (defaults documented in Composio README examples). */
+const COMPOSIO_USER_ID = process.env.COMPOSIO_USER_ID ?? 'default';
+
 async function main() {
   const composio = new Composio({ provider: new VercelProvider() });
   
   console.log("Setting up Composio toolset...");
   
-  // Note: Ensure you have connected the app using Composio CLI: `npx composio add github`
+  // Connect GitHub via Composio (e.g. CLI): composio link — uses toolkit slug `github`, not `apps`.
   try {
-    const tools = await composio.getTools({ apps: ["github"] });
+    const tools = await composio.tools.get(COMPOSIO_USER_ID, {
+      toolkits: ['github'],
+      limit: 25,
+    });
 
     console.log("Starting conversation with the agent...");
     const result = await generateText({
       model: anthropic('claude-opus-4-6'),
-      tools: tools,
+      tools,
       prompt: 'What are the tools available?',
-      maxToolRoundtrips: 5,
+      stopWhen: stepCountIs(5),
     });
 
     console.log('Agent Response:\n', result.text);

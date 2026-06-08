@@ -4,14 +4,23 @@
     "@composio/core": "^0.8.0",
     "@composio/vercel": "^0.8.0",
     "ai": "^6.0.170",
-    "dotenv": "^17.4.2"
+    "dotenv": "^17.4.2",
+    "next": "^15.5.15",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
   },
   "devDependencies": {
     "@types/node": "^25.6.0",
+    "@types/react": "^18.3.28",
+    "@types/react-dom": "^18.3.7",
     "tsx": "^4.21.0",
     "typescript": "^6.0.3"
   },
   "scripts": {
-    "start": "tsx index.ts"
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "typecheck": "tsc --noEmit",
+    "terminal": "tsx index.ts"
   }
 }

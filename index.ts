@@ -17,16 +17,14 @@ async function main() {
   // Connect GitHub via Composio (e.g. CLI): composio link — uses toolkit slug `github`, not `apps`.
   try {
     const tools = await composio.tools.get(COMPOSIO_USER_ID, {
-      toolkits: ['github'],
-      limit: 25,
-    });
+  tools: ['GITHUB_LIST_REPOSITORIES_FOR_THE_AUTHENTICATED_USER'],
+});
 
     console.log("Starting conversation with the agent...");
     const result = await generateText({
       model: anthropic('claude-opus-4-6'),
       tools,
-      prompt: 'What are the tools available?',
-      stopWhen: stepCountIs(5),
+      prompt:     'List my GitHub repositories. Show only repository names. Keep it short.',
     });
 
     console.log('Agent Response:\n', result.text);
